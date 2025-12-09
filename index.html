@@ -1,0 +1,1434 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boolen Tech Designs - Your Creative Reference Hub</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-card: #ffffff;
+      --text-primary: #1a1a1a;
+      --text-secondary: #666666;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --border: #e5e7eb;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --shadow-hover: rgba(0, 0, 0, 0.15);
+    }
+
+    body.dark-mode {
+      --bg-primary: #0f0f0f;
+      --bg-secondary: #1a1a1a;
+      --bg-card: #1e1e1e;
+      --text-primary: #ffffff;
+      --text-secondary: #a0a0a0;
+      --accent: #818cf8;
+      --accent-hover: #6366f1;
+      --border: #2a2a2a;
+      --shadow: rgba(0, 0, 0, 0.3);
+      --shadow-hover: rgba(0, 0, 0, 0.5);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.9);
+      transition: background-color 0.3s ease;
+    }
+
+    body.dark-mode nav {
+      background-color: rgba(15, 15, 15, 0.9);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 90%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 2rem 4rem;
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      opacity: 0.1;
+      top: -250px;
+      right: -250px;
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--accent) 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .hero .tagline {
+      font-size: 1.5rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .hero .description {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--shadow-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 2px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Search Section */
+    .search-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .search-container {
+      max-width: 700px;
+      margin: 0 auto 4rem;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 1.2rem 1.5rem 1.2rem 3.5rem;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      font-size: 1rem;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+    }
+
+    /* Categories */
+    .categories-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .categories-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .category-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px var(--shadow);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .category-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px var(--shadow-hover);
+    }
+
+    .category-image {
+      width: 100%;
+      height: 250px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .category-card:nth-child(1) .category-image {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .category-card:nth-child(2) .category-image {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .category-card:nth-child(3) .category-image {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .category-card:nth-child(4) .category-image {
+      background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    }
+
+    .category-card:nth-child(5) .category-image {
+      background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    }
+
+    .category-card:nth-child(6) .category-image {
+      background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+    }
+
+    .category-content {
+      padding: 1.5rem;
+    }
+
+    .category-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .category-content p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .category-count {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Pinterest-Style Gallery Section */
+    .gallery-page {
+      display: none;
+      min-height: 100%;
+      padding-top: 5rem;
+    }
+
+    .gallery-page.active {
+      display: block;
+    }
+
+    .gallery-header {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2rem 1rem;
+      text-align: center;
+    }
+
+    .gallery-header h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+      padding: 0 2rem;
+    }
+
+    .filter-btn {
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    /* Masonry Grid */
+    .masonry-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .masonry-grid {
+      column-count: 4;
+      column-gap: 1.5rem;
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+      background: var(--bg-card);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px var(--shadow);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .masonry-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px var(--shadow-hover);
+    }
+
+    .masonry-item-image {
+      width: 100%;
+      display: block;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+    }
+
+    .masonry-item-content {
+      padding: 1rem;
+    }
+
+    .masonry-item-content h4 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .masonry-item-content p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border-radius: 24px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90%;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--bg-secondary);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      color: white;
+      transform: rotate(90deg);
+    }
+
+    .modal-image {
+      width: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 24px 24px 0 0;
+    }
+
+    .modal-info {
+      padding: 2rem;
+    }
+
+    .modal-info h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-category {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-description {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .load-more {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem 2rem;
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .footer-section p, .footer-section a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .masonry-grid {
+        column-count: 3;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero .tagline {
+        font-size: 1.2rem;
+      }
+
+      .masonry-grid {
+        column-count: 2;
+      }
+
+      .categories-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-buttons {
+        gap: 0.5rem;
+      }
+
+      .filter-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .nav-container {
+        padding: 1rem;
+      }
+
+      .logo {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .masonry-grid {
+        column-count: 1;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Loading animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .masonry-item {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    /* Page Transitions */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Navigation -->
+  <nav>
+   <div class="nav-container"><a href="#" class="logo" id="nav-logo"> <span>✨</span> <span id="nav-site-title">Boolen Tech Designs</span> </a>
+    <ul class="nav-links">
+     <li><a id="home-link">Home</a></li>
+     <li><a id="explore-link">Explore</a></li>
+     <li><a id="about-link">About</a></li>
+     <li><a id="contact-link">Contact</a></li>
+     <li><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"> <span id="theme-icon">🌙</span> </button></li>
+    </ul>
+   </div>
+  </nav><!-- Home Page -->
+  <div class="page active" id="home-page"><!-- Hero Section -->
+   <section class="hero">
+    <div class="hero-content">
+     <h1 id="hero-title">Boolen Tech Designs</h1>
+     <p class="tagline" id="hero-tagline">Your Creative Reference Hub</p>
+     <p class="description" id="hero-description">Find unlimited design inspirations for logos, flyers, banners, posters, and more.</p>
+     <div class="cta-buttons"><button class="btn btn-primary" id="cta-primary">Explore References</button> <button class="btn btn-secondary" id="cta-secondary">Browse Categories</button>
+     </div>
+    </div>
+   </section><!-- Search Section -->
+   <section class="search-section">
+    <div class="search-container"><span class="search-icon">🔍</span> <input type="text" class="search-input" id="search-input" placeholder="Search for design inspiration...">
+    </div><!-- Categories -->
+    <div class="categories-header">
+     <h2 id="categories-title">Browse by Category</h2>
+     <p style="color: var(--text-secondary);">Explore thousands of design references</p>
+    </div>
+    <div class="categories-grid" id="categories-grid"><!-- Categories will be dynamically generated -->
+    </div>
+   </section><!-- Footer -->
+   <footer>
+    <div class="footer-content">
+     <div class="footer-section">
+      <h3>Boolen Tech Designs</h3>
+      <p>Your ultimate creative reference hub for graphic designers worldwide.</p>
+     </div>
+     <div class="footer-section">
+      <h3>Quick Links</h3><a href="#" id="footer-home">Home</a> <a href="#" id="footer-explore">Explore</a> <a href="#" id="footer-about">About Us</a> <a href="#" id="footer-contact">Contact</a>
+     </div>
+     <div class="footer-section">
+      <h3>Categories</h3><a href="#">Logo Designs</a> <a href="#">Flyers</a> <a href="#">Posters</a> <a href="#">Branding</a>
+     </div>
+     <div class="footer-section">
+      <h3>Connect</h3>
+      <p>📧 hello@btdesigns.com</p>
+      <p>📱 Follow us on social media</p>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p>© 2024 Boolean Tech Designs. All rights reserved. Made with ❤️ for designers.</p>
+    </div>
+   </footer>
+  </div><!-- Gallery Page (Pinterest Style) -->
+  <div class="page" id="gallery-page">
+   <div class="gallery-page active" style="display: none;">
+    <div class="gallery-header">
+     <h1>Design References</h1>
+     <p style="color: var(--text-secondary); font-size: 1.1rem;">Browse our curated collection</p>
+    </div>
+    <div class="search-container" style="margin-bottom: 2rem;"><span class="search-icon">🔍</span> <input type="text" class="search-input" id="gallery-search" placeholder="Search designs...">
+    </div>
+    <div class="filter-buttons" id="filter-buttons"><!-- Filters will be generated dynamically -->
+    </div>
+    <div class="masonry-container">
+     <div class="masonry-grid" id="masonry-grid"><!-- Masonry items will be generated dynamically -->
+     </div>
+    </div>
+    <div class="load-more"><button class="btn btn-primary" id="load-more-btn">Load More</button>
+    </div>
+   </div><!-- Footer in Gallery -->
+   <footer>
+    <div class="footer-content">
+     <div class="footer-section">
+      <h3>Boolen Tech Designs</h3>
+      <p>Your ultimate creative reference hub for graphic designers worldwide.</p>
+     </div>
+     <div class="footer-section">
+      <h3>Quick Links</h3><a href="#" class="footer-nav-home">Home</a> <a href="#" class="footer-nav-explore">Explore</a> <a href="#" class="footer-nav-about">About Us</a> <a href="#" class="footer-nav-contact">Contact</a>
+     </div>
+     <div class="footer-section">
+      <h3>Categories</h3><a href="#">Logo Designs</a> <a href="#">Flyers</a> <a href="#">Posters</a> <a href="#">Branding</a>
+     </div>
+     <div class="footer-section">
+      <h3>Connect</h3>
+      <p>📧 hello@btdesigns.com</p>
+      <p>📱 Follow us on social media</p>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p>© 2024 Boolean Tech Designs. All rights reserved. Made with ❤️ for designers.</p>
+    </div>
+   </footer>
+  </div><!-- About Page -->
+  <div class="page" id="about-page">
+   <div style="padding-top: 5rem; min-height: 100%;">
+    <section class="hero" style="min-height: 60%;">
+     <div class="hero-content">
+      <h1 style="font-size: 3.5rem;">About Boolean Tech Designs</h1>
+      <p class="description" style="font-size: 1.2rem; max-width: 800px;">We're on a mission to empower graphic designers with unlimited creative inspiration and references.</p>
+     </div>
+    </section>
+    <section class="search-section">
+     <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; margin-bottom: 4rem;">
+       <div style="text-align: center; padding: 2rem;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">
+         🎨
+        </div>
+        <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Our Mission</h3>
+        <p style="color: var(--text-secondary); line-height: 1.8;">To provide graphic designers worldwide with a comprehensive library of design references that inspire creativity and accelerate the design process.</p>
+       </div>
+       <div style="text-align: center; padding: 2rem;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">
+         🚀
+        </div>
+        <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Our Vision</h3>
+        <p style="color: var(--text-secondary); line-height: 1.8;">To become the go-to platform for design inspiration, helping creators discover new styles, trends, and techniques across all design disciplines.</p>
+       </div>
+       <div style="text-align: center; padding: 2rem;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">
+         💡
+        </div>
+        <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Our Values</h3>
+        <p style="color: var(--text-secondary); line-height: 1.8;">Creativity, accessibility, and community. We believe great design should be accessible to everyone, and inspiration should be just a click away.</p>
+       </div>
+      </div>
+      <div style="background: var(--bg-card); border-radius: 24px; padding: 3rem; box-shadow: 0 8px 24px var(--shadow); margin-bottom: 4rem; border: 1px solid var(--border);">
+       <h2 style="font-size: 2.5rem; margin-bottom: 2rem; text-align: center;">Why Choose BT Designs?</h2>
+       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+        <div>
+         <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--accent);">📚 Vast Library</h4>
+         <p style="color: var(--text-secondary); line-height: 1.8;">Access thousands of curated design references across multiple categories.</p>
+        </div>
+        <div>
+         <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--accent);">🔍 Smart Search</h4>
+         <p style="color: var(--text-secondary); line-height: 1.8;">Find exactly what you need with our powerful search and filtering system.</p>
+        </div>
+        <div>
+         <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--accent);">🎯 Organized</h4>
+         <p style="color: var(--text-secondary); line-height: 1.8;">Browse by category and discover new styles in an intuitive interface.</p>
+        </div>
+        <div>
+         <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--accent);">⚡ Fast &amp; Easy</h4>
+         <p style="color: var(--text-secondary); line-height: 1.8;">Get inspired quickly with our streamlined, responsive platform.</p>
+        </div>
+       </div>
+      </div>
+      <div style="text-align: center; padding: 3rem 0;">
+       <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Join Our Creative Community</h2>
+       <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">Whether you're a seasoned designer or just starting out, BT Designs is here to fuel your creativity.</p><button class="btn btn-primary" onclick="navigateToGallery()">Start Exploring</button>
+      </div>
+     </div>
+    </section>
+    <footer>
+     <div class="footer-content">
+      <div class="footer-section">
+       <h3>Boolean Tech Designs</h3>
+       <p>Your ultimate creative reference hub for graphic designers worldwide.</p>
+      </div>
+      <div class="footer-section">
+       <h3>Quick Links</h3><a href="#" class="footer-nav-home">Home</a> <a href="#" class="footer-nav-explore">Explore</a> <a href="#" class="footer-nav-about">About Us</a> <a href="#" class="footer-nav-contact">Contact</a>
+      </div>
+      <div class="footer-section">
+       <h3>Categories</h3><a href="#">Logo Designs</a> <a href="#">Flyers</a> <a href="#">Posters</a> <a href="#">Branding</a>
+      </div>
+      <div class="footer-section">
+       <h3>Connect</h3>
+       <p>📧 hello@btdesigns.com</p>
+       <p>📱 Follow us on social media</p>
+      </div>
+     </div>
+     <div class="footer-bottom">
+      <p>© 2024 BT Designs. All rights reserved. Made with ❤️ for designers.</p>
+     </div>
+    </footer>
+   </div>
+  </div><!-- Contact Page -->
+  <div class="page" id="contact-page">
+   <div style="padding-top: 5rem; min-height: 100%;">
+    <section class="hero" style="min-height: 50%;">
+     <div class="hero-content">
+      <h1 style="font-size: 3.5rem;">Get In Touch</h1>
+      <p class="description" style="font-size: 1.2rem; max-width: 700px;">Have questions or feedback? We'd love to hear from you!</p>
+     </div>
+    </section>
+    <section class="search-section">
+     <div style="max-width: 1000px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+       <div style="background: var(--bg-card); border-radius: 20px; padding: 2rem; text-align: center; box-shadow: 0 4px 12px var(--shadow); border: 1px solid var(--border);">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">
+         📧
+        </div>
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Email Us</h3>
+        <p style="color: var(--text-secondary);">hello@btdesigns.com</p>
+       </div>
+       <div style="background: var(--bg-card); border-radius: 20px; padding: 2rem; text-align: center; box-shadow: 0 4px 12px var(--shadow); border: 1px solid var(--border);">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">
+         💬
+        </div>
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Social Media</h3>
+        <p style="color: var(--text-secondary);">@btdesigns</p>
+       </div>
+       <div style="background: var(--bg-card); border-radius: 20px; padding: 2rem; text-align: center; box-shadow: 0 4px 12px var(--shadow); border: 1px solid var(--border);">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">
+         🌍
+        </div>
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Location</h3>
+        <p style="color: var(--text-secondary);">Global Community</p>
+       </div>
+      </div>
+      <div style="background: var(--bg-card); border-radius: 24px; padding: 3rem; box-shadow: 0 8px 24px var(--shadow); margin-bottom: 4rem; border: 1px solid var(--border);">
+       <h2 style="font-size: 2.5rem; margin-bottom: 2rem; text-align: center;">Send Us a Message</h2>
+       <form id="contact-form" style="max-width: 600px; margin: 0 auto;">
+        <div style="margin-bottom: 1.5rem;"><label for="contact-name" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-primary);">Name</label> <input type="text" id="contact-name" required style="width: 100%; padding: 1rem; border: 2px solid var(--border); border-radius: 12px; font-size: 1rem; background: var(--bg-primary); color: var(--text-primary); transition: all 0.3s ease;">
+        </div>
+        <div style="margin-bottom: 1.5rem;"><label for="contact-email" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-primary);">Email</label> <input type="email" id="contact-email" required style="width: 100%; padding: 1rem; border: 2px solid var(--border); border-radius: 12px; font-size: 1rem; background: var(--bg-primary); color: var(--text-primary); transition: all 0.3s ease;">
+        </div>
+        <div style="margin-bottom: 1.5rem;"><label for="contact-subject" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-primary);">Subject</label> <input type="text" id="contact-subject" required style="width: 100%; padding: 1rem; border: 2px solid var(--border); border-radius: 12px; font-size: 1rem; background: var(--bg-primary); color: var(--text-primary); transition: all 0.3s ease;">
+        </div>
+        <div style="margin-bottom: 1.5rem;"><label for="contact-message" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-primary);">Message</label> <textarea id="contact-message" required rows="6" style="width: 100%; padding: 1rem; border: 2px solid var(--border); border-radius: 12px; font-size: 1rem; background: var(--bg-primary); color: var(--text-primary); resize: vertical; transition: all 0.3s ease;"></textarea>
+        </div><button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+        <div id="form-message" style="margin-top: 1rem; padding: 1rem; border-radius: 12px; display: none; text-align: center; font-weight: 600;"></div>
+       </form>
+      </div>
+      <div style="text-align: center; padding: 2rem 0;">
+       <h2 style="font-size: 2rem; margin-bottom: 1rem;">Frequently Asked Questions</h2>
+       <div style="text-align: left; max-width: 700px; margin: 0 auto;">
+        <div style="background: var(--bg-card); border-radius: 16px; padding: 1.5rem; margin-bottom: 1rem; border: 1px solid var(--border);">
+         <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--accent);">How do I use BT Designs?</h4>
+         <p style="color: var(--text-secondary); line-height: 1.8;">Simply browse our categories or use the search bar to find design inspiration. Click on any design to view details.</p>
+        </div>
+        <div style="background: var(--bg-card); border-radius: 16px; padding: 1.5rem; margin-bottom: 1rem; border: 1px solid var(--border);">
+         <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--accent);">Can I submit my designs?</h4>
+         <p style="color: var(--text-secondary); line-height: 1.8;">We're always looking for quality design references. Contact us at hello@btdesigns.com to learn more.</p>
+        </div>
+        <div style="background: var(--bg-card); border-radius: 16px; padding: 1.5rem; border: 1px solid var(--border);">
+         <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--accent);">Is BT Designs free to use?</h4>
+         <p style="color: var(--text-secondary); line-height: 1.8;">Yes! We're committed to providing free access to design inspiration for the creative community.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <footer>
+     <div class="footer-content">
+      <div class="footer-section">
+       <h3>Boolean Tech Designs</h3>
+       <p>Your ultimate creative reference hub for graphic designers worldwide.</p>
+      </div>
+      <div class="footer-section">
+       <h3>Quick Links</h3><a href="#" class="footer-nav-home">Home</a> <a href="#" class="footer-nav-explore">Explore</a> <a href="#" class="footer-nav-about">About Us</a> <a href="#" class="footer-nav-contact">Contact</a>
+      </div>
+      <div class="footer-section">
+       <h3>Categories</h3><a href="#">Logo Designs</a> <a href="#">Flyers</a> <a href="#">Posters</a> <a href="#">Branding</a>
+      </div>
+      <div class="footer-section">
+       <h3>Connect</h3>
+       <p>📧 hello@btdesigns.com</p>
+       <p>📱 Follow us on social media</p>
+      </div>
+     </div>
+     <div class="footer-bottom">
+      <p>© 2024 Boolean Tech Designs. All rights reserved. Made with ❤️ for designers.</p>
+     </div>
+    </footer>
+   </div>
+  </div><!-- Modal -->
+  <div class="modal" id="modal">
+   <div class="modal-content"><button class="modal-close" id="modal-close">×</button>
+    <div class="modal-image" id="modal-image" style="height: 400px;"></div>
+    <div class="modal-info">
+     <h2 id="modal-title">Design Title</h2><span class="modal-category" id="modal-category">Category</span>
+     <p class="modal-description" id="modal-description">Description of the design reference.</p><button class="btn btn-primary">View Full Reference</button>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      site_title: "BT Designs",
+      tagline: "Your Creative Reference Hub",
+      hero_description: "Find unlimited design inspirations for logos, flyers, banners, posters, and more.",
+      primary_cta: "Explore References",
+      secondary_cta: "Browse Categories",
+      search_placeholder: "Search for design inspiration...",
+      categories_title: "Browse by Category",
+      background_color: "#ffffff",
+      surface_color: "#f8f9fa",
+      text_color: "#1a1a1a",
+      primary_action_color: "#6366f1",
+      secondary_action_color: "#818cf8",
+      font_family: "Inter",
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+
+    // Categories data
+    const categories = [
+      {
+        name: 'Logo Designs',
+        icon: '🎨',
+        description: 'Professional logo references and brand marks',
+        count: '500+ designs',
+        gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+      },
+      {
+        name: 'Flyer Templates',
+        icon: '📄',
+        description: 'Eye-catching flyer designs for any occasion',
+        count: '350+ designs',
+        gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
+      },
+      {
+        name: 'Poster Art',
+        icon: '🖼️',
+        description: 'Bold and creative poster inspirations',
+        count: '420+ designs',
+        gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
+      },
+      {
+        name: 'Branding & Mockups',
+        icon: '💼',
+        description: 'Complete branding kits and mockup templates',
+        count: '280+ designs',
+        gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)'
+      },
+      {
+        name: 'Social Media Posts',
+        icon: '📱',
+        description: 'Engaging social media design templates',
+        count: '600+ designs',
+        gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)'
+      },
+      {
+        name: 'Banner Designs',
+        icon: '🎯',
+        description: 'Web and print banner references',
+        count: '320+ designs',
+        gradient: 'linear-gradient(135deg, #30cfd0 0%, #330867 100%)'
+      }
+    ];
+
+    // Design references data
+    const designReferences = [
+      { id: 1, title: 'Modern Minimalist Logo', category: 'Logo', height: 300, gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', description: 'Clean and minimal logo design for tech startups' },
+      { id: 2, title: 'Restaurant Menu Flyer', category: 'Flyer', height: 400, gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)', description: 'Elegant menu design with food photography' },
+      { id: 3, title: 'Concert Event Poster', category: 'Poster', height: 350, gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)', description: 'Vibrant poster for music events' },
+      { id: 4, title: 'Brand Identity Kit', category: 'Branding', height: 280, gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)', description: 'Complete brand guidelines and assets' },
+      { id: 5, title: 'Instagram Story Template', category: 'Social', height: 450, gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)', description: 'Engaging social media template' },
+      { id: 6, title: 'Web Banner Ad', category: 'Banner', height: 250, gradient: 'linear-gradient(135deg, #30cfd0 0%, #330867 100%)', description: 'Professional web advertising banner' },
+      { id: 7, title: 'Geometric Logo Design', category: 'Logo', height: 320, gradient: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)', description: 'Abstract geometric logo concept' },
+      { id: 8, title: 'Corporate Flyer', category: 'Flyer', height: 380, gradient: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)', description: 'Professional business flyer design' },
+      { id: 9, title: 'Movie Poster Inspiration', category: 'Poster', height: 420, gradient: 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)', description: 'Cinematic poster design' },
+      { id: 10, title: 'Product Mockup Set', category: 'Branding', height: 300, gradient: 'linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%)', description: 'Realistic product presentation' },
+      { id: 11, title: 'Facebook Ad Template', category: 'Social', height: 350, gradient: 'linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)', description: 'Optimized social ad design' },
+      { id: 12, title: 'Hero Banner Design', category: 'Banner', height: 280, gradient: 'linear-gradient(135deg, #f77062 0%, #fe5196 100%)', description: 'Eye-catching hero section' },
+      { id: 13, title: 'Vintage Logo Badge', category: 'Logo', height: 340, gradient: 'linear-gradient(135deg, #c471f5 0%, #fa71cd 100%)', description: 'Retro style logo design' },
+      { id: 14, title: 'Fashion Event Flyer', category: 'Flyer', height: 410, gradient: 'linear-gradient(135deg, #48c6ef 0%, #6f86d6 100%)', description: 'Stylish event promotion' },
+      { id: 15, title: 'Art Exhibition Poster', category: 'Poster', height: 390, gradient: 'linear-gradient(135deg, #3b41c5 0%, #a981bb 100%)', description: 'Gallery exhibition poster' },
+      { id: 16, title: 'Cafe Branding Package', category: 'Branding', height: 320, gradient: 'linear-gradient(135deg, #f6d365 0%, #fda085 100%)', description: 'Complete cafe brand identity' },
+      { id: 17, title: 'Twitter Post Design', category: 'Social', height: 300, gradient: 'linear-gradient(135deg, #96deda 0%, #50c9c3 100%)', description: 'Twitter-optimized graphics' },
+      { id: 18, title: 'Email Header Banner', category: 'Banner', height: 260, gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', description: 'Professional email template' }
+    ];
+
+    let currentFilter = 'All';
+    let displayedItems = 12;
+    let isDarkMode = false;
+
+    // Render categories
+    function renderCategories() {
+      const grid = document.getElementById('categories-grid');
+      grid.innerHTML = categories.map((cat, index) => `
+        <div class="category-card" onclick="navigateToGallery('${cat.name}')">
+          <div class="category-image" style="background: ${cat.gradient}">
+            <span style="font-size: 5rem;">${cat.icon}</span>
+          </div>
+          <div class="category-content">
+            <h3>${cat.name}</h3>
+            <p>${cat.description}</p>
+            <span class="category-count">${cat.count}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render filters
+    function renderFilters() {
+      const filterContainer = document.getElementById('filter-buttons');
+      const filters = ['All', 'Logo', 'Flyer', 'Poster', 'Branding', 'Social', 'Banner'];
+      filterContainer.innerHTML = filters.map(filter => `
+        <button class="filter-btn ${filter === currentFilter ? 'active' : ''}" onclick="filterDesigns('${filter}')">
+          ${filter}
+        </button>
+      `).join('');
+    }
+
+    // Render masonry grid
+    function renderMasonryGrid(items = designReferences.slice(0, displayedItems)) {
+      const grid = document.getElementById('masonry-grid');
+      const filteredItems = currentFilter === 'All' 
+        ? items 
+        : items.filter(item => item.category === currentFilter);
+
+      grid.innerHTML = filteredItems.map(item => `
+        <div class="masonry-item" onclick="openModal(${item.id})" style="animation-delay: ${Math.random() * 0.3}s">
+          <div class="masonry-item-image" style="height: ${item.height}px; background: ${item.gradient}"></div>
+          <div class="masonry-item-content">
+            <h4>${item.title}</h4>
+            <p>${item.category}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Filter designs
+    function filterDesigns(filter) {
+      currentFilter = filter;
+      renderFilters();
+      renderMasonryGrid();
+    }
+
+    // Load more
+    document.getElementById('load-more-btn').addEventListener('click', () => {
+      displayedItems += 6;
+      if (displayedItems >= designReferences.length) {
+        displayedItems = designReferences.length;
+        document.getElementById('load-more-btn').style.display = 'none';
+      }
+      renderMasonryGrid();
+    });
+
+    // Search functionality
+    function setupSearch(inputId, isGallery = false) {
+      const searchInput = document.getElementById(inputId);
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        if (isGallery) {
+          const filtered = designReferences.filter(item => 
+            item.title.toLowerCase().includes(query) || 
+            item.category.toLowerCase().includes(query) ||
+            item.description.toLowerCase().includes(query)
+          );
+          renderMasonryGrid(filtered);
+        }
+      });
+    }
+
+    // Modal functions
+    function openModal(id) {
+      const item = designReferences.find(ref => ref.id === id);
+      if (item) {
+        document.getElementById('modal-image').style.background = item.gradient;
+        document.getElementById('modal-title').textContent = item.title;
+        document.getElementById('modal-category').textContent = item.category;
+        document.getElementById('modal-description').textContent = item.description;
+        document.getElementById('modal').classList.add('active');
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal').addEventListener('click', (e) => {
+      if (e.target.id === 'modal') closeModal();
+    });
+
+    // Navigation
+    function navigateToGallery(category = null) {
+      hideAllPages();
+      document.getElementById('gallery-page').classList.add('active');
+      document.querySelector('.gallery-page').style.display = 'block';
+      
+      if (category) {
+        const categoryMap = {
+          'Logo Designs': 'Logo',
+          'Flyer Templates': 'Flyer',
+          'Poster Art': 'Poster',
+          'Branding & Mockups': 'Branding',
+          'Social Media Posts': 'Social',
+          'Banner Designs': 'Banner'
+        };
+        filterDesigns(categoryMap[category] || 'All');
+      } else {
+        filterDesigns('All');
+      }
+      
+      window.scrollTo(0, 0);
+    }
+
+    function navigateToHome() {
+      hideAllPages();
+      document.getElementById('home-page').classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function navigateToAbout() {
+      hideAllPages();
+      document.getElementById('about-page').classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function navigateToContact() {
+      hideAllPages();
+      document.getElementById('contact-page').classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function hideAllPages() {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+      document.querySelector('.gallery-page').style.display = 'none';
+    }
+
+    // Theme toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      isDarkMode = !isDarkMode;
+      document.body.classList.toggle('dark-mode');
+      document.getElementById('theme-icon').textContent = isDarkMode ? '☀️' : '🌙';
+    });
+
+    // Event listeners
+    document.getElementById('cta-primary').addEventListener('click', () => navigateToGallery());
+    document.getElementById('cta-secondary').addEventListener('click', () => navigateToGallery());
+    document.getElementById('explore-link').addEventListener('click', (e) => {
+      e.preventDefault();
+      navigateToGallery();
+    });
+    document.getElementById('home-link').addEventListener('click', (e) => {
+      e.preventDefault();
+      navigateToHome();
+    });
+    document.getElementById('about-link').addEventListener('click', (e) => {
+      e.preventDefault();
+      navigateToAbout();
+    });
+    document.getElementById('contact-link').addEventListener('click', (e) => {
+      e.preventDefault();
+      navigateToContact();
+    });
+    document.getElementById('nav-logo').addEventListener('click', (e) => {
+      e.preventDefault();
+      navigateToHome();
+    });
+
+    // Footer navigation
+    document.querySelectorAll('.footer-nav-home, #footer-home').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateToHome();
+      });
+    });
+
+    document.querySelectorAll('.footer-nav-explore, #footer-explore').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateToGallery();
+      });
+    });
+
+    document.querySelectorAll('.footer-nav-about, #footer-about').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateToAbout();
+      });
+    });
+
+    document.querySelectorAll('.footer-nav-contact, #footer-contact').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateToContact();
+      });
+    });
+
+    // Contact form handler
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const formMessage = document.getElementById('form-message');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      
+      setTimeout(() => {
+        formMessage.style.display = 'block';
+        formMessage.style.background = 'var(--accent)';
+        formMessage.style.color = 'white';
+        formMessage.textContent = '✓ Message sent successfully! We\'ll get back to you soon.';
+        
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+        
+        document.getElementById('contact-form').reset();
+        
+        setTimeout(() => {
+          formMessage.style.display = 'none';
+        }, 5000);
+      }, 1500);
+    });
+
+    // Initialize
+    renderCategories();
+    renderFilters();
+    renderMasonryGrid();
+    setupSearch('search-input', false);
+    setupSearch('gallery-search', true);
+
+    // Element SDK Configuration
+    async function onConfigChange(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      const baseFontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.body.style.fontSize = `${baseSize}px`;
+      
+      const elementsToUpdate = {
+        'hero-title': { text: 'site_title', size: baseSize * 2.5 },
+        'nav-site-title': { text: 'site_title', size: baseSize * 1.5 },
+        'hero-tagline': { text: 'tagline', size: baseSize * 1.5 },
+        'hero-description': { text: 'hero_description', size: baseSize * 1.1 },
+        'cta-primary': { text: 'primary_cta', size: baseSize },
+        'cta-secondary': { text: 'secondary_cta', size: baseSize },
+        'search-input': { placeholder: 'search_placeholder', size: baseSize },
+        'gallery-search': { placeholder: 'search_placeholder', size: baseSize },
+        'categories-title': { text: 'categories_title', size: baseSize * 2.5 }
+      };
+
+      Object.entries(elementsToUpdate).forEach(([id, data]) => {
+        const element = document.getElementById(id);
+        if (element) {
+          if (data.text) {
+            element.textContent = config[data.text] || defaultConfig[data.text];
+          }
+          if (data.placeholder) {
+            element.placeholder = config[data.placeholder] || defaultConfig[data.placeholder];
+          }
+          if (data.size) {
+            element.style.fontSize = `${data.size}px`;
+          }
+        }
+      });
+
+      if (config.background_color) {
+        document.documentElement.style.setProperty('--bg-primary', config.background_color);
+      }
+      if (config.surface_color) {
+        document.documentElement.style.setProperty('--bg-secondary', config.surface_color);
+      }
+      if (config.text_color) {
+        document.documentElement.style.setProperty('--text-primary', config.text_color);
+      }
+      if (config.primary_action_color) {
+        document.documentElement.style.setProperty('--accent', config.primary_action_color);
+      }
+      if (config.secondary_action_color) {
+        document.documentElement.style.setProperty('--accent-hover', config.secondary_action_color);
+      }
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['site_title', config.site_title || defaultConfig.site_title],
+          ['tagline', config.tagline || defaultConfig.tagline],
+          ['hero_description', config.hero_description || defaultConfig.hero_description],
+          ['primary_cta', config.primary_cta || defaultConfig.primary_cta],
+          ['secondary_cta', config.secondary_cta || defaultConfig.secondary_cta],
+          ['search_placeholder', config.search_placeholder || defaultConfig.search_placeholder],
+          ['categories_title', config.categories_title || defaultConfig.categories_title]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a1752ce673e6926',t:'MTc2MzYzNTE2Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
